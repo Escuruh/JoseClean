@@ -4,6 +4,7 @@ const cors = require('cors');
 const sequelize = require('./database');
 const path = require('path');
 const helmet = require('helmet');
+const fs = require('fs');
 const rateLimit = require('express-rate-limit');
 
 const app = express();
@@ -80,9 +81,13 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // Hacer p
 // Descomenta las siguientes líneas cuando tengas la carpeta 'build' o 'dist' de tu frontend generada.
 // Esto permitirá que al entrar a tu dominio, se cargue la página web.
 
-app.use(express.static(path.join(__dirname, '../frontend/dist'))); // Ajusta 'dist' si tu carpeta se llama 'build'
+const localDist = path.join(__dirname, 'dist');
+const devDist = path.join(__dirname, '../frontend/dist');
+const distPath = fs.existsSync(localDist) ? localDist : devDist;
+
+app.use(express.static(distPath));
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+  res.sendFile(path.join(distPath, 'index.html'));
 });
 
 // Sincronizar base de datos y arrancar servidor

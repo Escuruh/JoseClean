@@ -6,7 +6,8 @@
   "scripts": {
     "start": "npm run build --prefix frontend && node backend/index.js",
     "dev": "concurrently \"npm run dev --prefix frontend\" \"nodemon backend/index.js\"",
-    "install-all": "npm install && npm install --prefix frontend && npm install --prefix backend"
+    "install-all": "npm install && npm install --prefix frontend && npm install --prefix backend",
+    "build:hostinger": "npm run build --prefix frontend && node -e \"const fs=require('fs'); const path=require('path'); const src=path.join('frontend','dist'); const dest=path.join('backend','dist'); if(fs.existsSync(src)){ fs.cpSync(src, dest, {recursive: true}); console.log('✅ Frontend copiado a backend/dist. ¡Listo para subir!'); }\""
   },
   "author": "",
   "license": "ISC",
